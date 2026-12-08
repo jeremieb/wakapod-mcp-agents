@@ -39,5 +39,6 @@ Revoke access at any time in Wakapod under My Account, AI assistants (MCP).
 ## Help
 
 - [Documentation and troubleshooting](https://doc.wakapod.app/mcp/)
+- Support: [contact@wakapod.app](mailto:contact@wakapod.app)
 - [Privacy policy](https://wakapod.app/legal/privacy/)
 - [Terms](https://wakapod.app/legal/terms/)
