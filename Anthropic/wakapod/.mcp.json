@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wakapod": {
+      "type": "http",
+      "url": "https://api.wakapod.app/mcp"
+    }
+  }
+}

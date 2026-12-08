@@ -1,0 +1,16 @@
+{
+  "name": "wakapod",
+  "displayName": "Wakapod",
+  "version": "0.1.0",
+  "description": "Explore your podcasts and listening activity with Wakapod: new episodes, your queue, listening stats and, if you allow it, adding to your library.",
+  "author": { "name": "Wakapod", "url": "https://wakapod.app" },
+  "homepage": "https://doc.wakapod.app/mcp/",
+  "repository": "https://github.com/jeremieb/wakapod-mcp-agents",
+  "license": "MIT",
+  "keywords": ["podcasts", "listening", "queue"],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://doc.wakapod.app/mcp/",
+  "supportUrl": "https://doc.wakapod.app/",
+  "privacyPolicyUrl": "https://wakapod.app/legal/privacy/",
+  "termsOfServiceUrl": "https://wakapod.app/legal/terms/"
+}
