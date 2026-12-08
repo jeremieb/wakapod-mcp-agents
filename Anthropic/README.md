@@ -32,7 +32,7 @@ move a podcast.
 | Documentation | https://doc.wakapod.app/mcp/ |
 | Privacy | https://wakapod.app/legal/privacy/ |
 | Support | https://doc.wakapod.app/ and contact@wakapod.app (the address on the privacy page) |
-| Icon | `wakapod/assets/icon.png` (512 x 512) |
+| Icon | `wakapod/.claude-plugin/icon.png` (512 x 512) |
 
 Description:
 

@@ -8,7 +8,7 @@
   "repository": "https://github.com/jeremieb/wakapod-mcp-agents",
   "license": "MIT",
   "keywords": ["podcasts", "listening", "queue"],
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://doc.wakapod.app/mcp/",
   "supportUrl": "https://doc.wakapod.app/",
   "privacyPolicyUrl": "https://wakapod.app/legal/privacy/",
