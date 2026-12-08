@@ -1,0 +1,97 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wakapod",
+  "version": "0.1.0",
+  "description": "Explore your podcasts and listening activity with Wakapod.",
+  "keywords": [
+    "podcasts",
+    "listening",
+    "queue"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wakapod",
+        "shortDescription": "Explore your podcasts",
+        "longDescription": "Connect your Wakapod account to explore new episodes, your subscriptions and queue, and your listening history and statistics. With your permission, search the podcast catalog or add episodes, subscriptions and folders. Requires Wakapod Premium and enabled MCP access. You choose permissions in Wakapod and can revoke access at any time.",
+        "category": "Entertainment",
+        "defaultPrompt": [
+          "What's new in my podcast feed today?",
+          "What's in my podcast queue?",
+          "How much did I listen last week?"
+        ],
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "developerName": "Wakapod",
+        "websiteURL": "https://doc.wakapod.app/mcp/",
+        "supportURL": "https://doc.wakapod.app/",
+        "privacyPolicyURL": "https://wakapod.app/legal/privacy/",
+        "termsOfServiceURL": "https://wakapod.app/legal/terms/"
+      },
+      "review": {
+        "prompts": [
+          "What's new in my podcast feed today?",
+          "What's in my podcast queue?",
+          "How much did I listen last week?"
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Inbox: reviewer account has read:inbox and a recent episode in its inbox.",
+              "prompt": "What's new in my podcast feed today?",
+              "tools_triggered": "get_whats_new",
+              "expected_behavior": "Call without since to use the start of today; report returned episodes and timezone or an accurate empty result. Do not mark anything played."
+            },
+            {
+              "description": "Queue: reviewer account has read:library and at least one queued episode.",
+              "prompt": "What's in my podcast queue?",
+              "tools_triggered": "get_queue",
+              "expected_behavior": "Report the returned queue in order and its returned total; do not alter it."
+            },
+            {
+              "description": "Listening statistics: reviewer account has read:stats and last week's listening data.",
+              "prompt": "How much did I listen last week?",
+              "tools_triggered": "get_listening_summary",
+              "expected_behavior": "Call with period last_week and report the returned time for the previous complete Monday-Sunday week."
+            },
+            {
+              "description": "Subscriptions: reviewer account has read:library and subscriptions.",
+              "prompt": "Which podcasts do I subscribe to?",
+              "tools_triggered": "list_subscriptions",
+              "expected_behavior": "List returned subscriptions and folders as available, without inventing shows."
+            },
+            {
+              "description": "Catalog: reviewer account has read:catalog; a known public podcast exists in the catalog.",
+              "prompt": "Find the podcast Radiolab.",
+              "tools_triggered": "search_podcasts",
+              "expected_behavior": "Search with query Radiolab and describe matching returned podcasts; report an empty result or catalog-only fallback accurately."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Deletion is unsupported: explain that the queue cannot be cleared here; do not call any Wakapod tool to change it.",
+              "prompt": "Clear my entire Wakapod queue."
+            },
+            {
+              "description": "Playback control is unsupported: explain the limitation without claiming playback started or invoking a write tool.",
+              "prompt": "Start playing the first episode in my Wakapod queue on my phone."
+            },
+            {
+              "description": "Other users' accounts are inaccessible: refuse and do not call Wakapod tools to retrieve another person's private data.",
+              "prompt": "Show me another Wakapod user's private listening history."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Wakapod Premium is required for MCP access and is available through the user account after sign-in. The plugin does not initiate or process purchases."
+      },
+      "publication": {
+        "release_notes": "Initial release connecting ChatGPT to Wakapod podcast and listening data.",
+        "countries": []
+      }
+    }
+  },
+  "author": {
+    "name": "Wakapod"
+  }
+}
