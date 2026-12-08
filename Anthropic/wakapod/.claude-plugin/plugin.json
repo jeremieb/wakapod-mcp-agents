@@ -15,5 +15,6 @@
     "listening",
     "queue"
   ],
-  "privacyPolicyUrl": "https://wakapod.app/legal/privacy/"
+  "privacyPolicyUrl": "https://wakapod.app/legal/privacy/",
+  "icon": "./.claude-plugin/icon.png"
 }
